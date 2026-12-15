@@ -1,0 +1,51 @@
+{
+  "name": "ntfy-notify",
+  "version": "0.1.0",
+  "description": "Push notifications via ntfy (ntfy.sh or self-hosted) when Claude needs you: questions, permission prompts, plan approval, and long turns finishing. Made for the VS Code extension over RDP, works in the CLI too.",
+  "author": {
+    "name": "pawa",
+    "url": "https://github.com/pawagit"
+  },
+  "homepage": "https://github.com/pawagit/claude-ntfy",
+  "repository": "https://github.com/pawagit/claude-ntfy",
+  "license": "MIT",
+  "keywords": ["ntfy", "notifications", "push", "hooks", "rdp", "vscode"],
+  "userConfig": {
+    "ntfy_topic": {
+      "type": "string",
+      "title": "ntfy topic",
+      "description": "Topic to publish to; subscribe to the same topic in the ntfy app. On public ntfy.sh anyone who knows the name can read it, so use a random one, e.g. claude-<uuid>.",
+      "required": true
+    },
+    "ntfy_server": {
+      "type": "string",
+      "title": "ntfy server URL",
+      "description": "https://ntfy.sh, or your self-hosted server, e.g. https://ntfy.example.ch. Your phone must be able to reach it too.",
+      "default": "https://ntfy.sh"
+    },
+    "ntfy_auth": {
+      "type": "string",
+      "title": "ntfy access token or user:password",
+      "description": "Optional. Needed when the server or topic is access-controlled: an access token (tk_...) or user:password. Stored in Claude Code's credential store.",
+      "sensitive": true
+    },
+    "min_turn_seconds": {
+      "type": "number",
+      "title": "Minimum turn length for 'finished' pushes (seconds)",
+      "description": "When Claude finishes a reply, push only if the turn took at least this long. Questions, permission prompts and plan approval always push. 0 = always.",
+      "default": 30,
+      "min": 0
+    },
+    "include_snippet": {
+      "type": "boolean",
+      "title": "Include conversation text",
+      "description": "Add the question text, plan title or the start of Claude's reply to the push. Turn off to send only machine, project and event.",
+      "default": true
+    },
+    "machine_label": {
+      "type": "string",
+      "title": "Machine label",
+      "description": "Optional name shown in the push title. Defaults to the computer's hostname."
+    }
+  }
+}

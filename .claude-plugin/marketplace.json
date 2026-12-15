@@ -1,0 +1,17 @@
+{
+  "name": "pawa",
+  "owner": {
+    "name": "pawa",
+    "url": "https://github.com/pawagit"
+  },
+  "metadata": {
+    "description": "pawa's Claude Code plugins"
+  },
+  "plugins": [
+    {
+      "name": "ntfy-notify",
+      "source": "./",
+      "description": "Push notifications via ntfy when Claude needs you: questions, permission prompts, plan approval, and long turns finishing."
+    }
+  ]
+}

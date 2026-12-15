@@ -1,0 +1,30 @@
+{
+  "name": "claude-ntfy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code plugin (ntfy-notify): push notifications via ntfy when Claude needs you — questions, permission prompts, plan approval, and long turns finishing. Works in the VS Code extension and the CLI.",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "ntfy",
+    "notifications",
+    "hooks"
+  ],
+  "homepage": "https://github.com/pawagit/claude-ntfy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pawagit/claude-ntfy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pawagit/claude-ntfy/issues"
+  },
+  "author": "pawa",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
