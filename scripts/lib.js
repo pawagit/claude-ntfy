@@ -136,7 +136,10 @@ export function decide(input, config, state, now) {
       const type = input.notification_type;
       if (type === 'permission_prompt') {
         if (state.lastAskAt && now - state.lastAskAt < DEDUPE_MS) return none;
-        return push(truncate(input.message) || 'Claude needs your permission', 4, ['lock']);
+        // The message names the tool (MCP tools include server and tool names),
+        // so it counts as conversation detail and obeys include_snippet too.
+        const msg = config.includeSnippet ? truncate(input.message) : '';
+        return push(msg || 'Claude needs your permission', 4, ['lock']);
       }
       if (type === 'elicitation_dialog') {
         const msg = config.includeSnippet ? truncate(input.message) : '';

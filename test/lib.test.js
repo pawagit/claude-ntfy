@@ -208,6 +208,18 @@ test('Notification permission_prompt: push with the hook message', () => {
   });
 });
 
+test('Notification permission_prompt without snippet: generic text only', () => {
+  const input = {
+    ...base,
+    hook_event_name: 'Notification',
+    notification_type: 'permission_prompt',
+    message: 'Claude needs your permission to use mcp__secret_server__export',
+  };
+  const r = decide(input, cfg({ includeSnippet: false }), {}, T0);
+  assert.equal(r.notification.message, 'Claude needs your permission');
+  assert.ok(!JSON.stringify(r.notification).includes('secret'));
+});
+
 test('Notification permission_prompt within 15 s of a question push is deduped', () => {
   const input = { ...base, hook_event_name: 'Notification', notification_type: 'permission_prompt', message: 'x' };
   assert.equal(decide(input, cfg(), { lastAskAt: T0 }, T0 + 6_000).notification, null);

@@ -78,7 +78,7 @@ Change any value later with `/plugin configure ntfy-notify`, then start a new se
 | `ntfy_server` | `https://ntfy.sh` | Your self-hosted server, e.g. `https://ntfy.example.ch`. `http://` works for internal servers. |
 | `ntfy_auth` | (none) | For access-controlled servers or topics: an access token `tk_…` (sent as Bearer) or `user:password` (sent as Basic auth). Stored in Claude Code's credential store, not in `settings.json`. |
 | `min_turn_seconds` | `30` | "Finished" pushes only for turns at least this long. `0` = every turn. Questions, permission prompts and plans always push. |
-| `include_snippet` | `true` | Include the question text, plan title or start of Claude's reply. Turn off to send only machine, project and event. |
+| `include_snippet` | `true` | Include the question text, plan title, tool name in permission prompts, or the start of Claude's reply. Turn off to send only machine, project and event. |
 | `machine_label` | hostname | Name shown in the title, handy for cryptic VDI hostnames. |
 
 ### ntfy.sh or self-hosted?
